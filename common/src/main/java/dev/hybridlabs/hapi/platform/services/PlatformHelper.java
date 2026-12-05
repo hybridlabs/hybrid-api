@@ -1,5 +1,7 @@
 package dev.hybridlabs.hapi.platform.services;
 
+import java.nio.file.Path;
+
 public interface PlatformHelper {
 
     /**
@@ -23,6 +25,13 @@ public interface PlatformHelper {
      * @return True if in a development environment, false otherwise.
      */
     boolean isDevelopmentEnvironment();
+
+    /**
+     * Gets the directory mod config files are stored in.
+     *
+     * @return The platform config directory.
+     */
+    Path getConfigDir();
 
     /**
      * Gets the name of the environment type as a string.

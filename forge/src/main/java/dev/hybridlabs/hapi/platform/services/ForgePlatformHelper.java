@@ -6,7 +6,10 @@ import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.javafmlmod.FMLModContainer;
 import net.minecraftforge.fml.loading.FMLLoader;
+import net.minecraftforge.fml.loading.FMLPaths;
 import thedarkcolour.kotlinforforge.KotlinModContainer;
+
+import java.nio.file.Path;
 
 public class ForgePlatformHelper implements PlatformHelper {
 
@@ -39,5 +42,11 @@ public class ForgePlatformHelper implements PlatformHelper {
     public boolean isDevelopmentEnvironment() {
 
         return !FMLLoader.isProduction();
+    }
+
+    @Override
+    public Path getConfigDir() {
+
+        return FMLPaths.CONFIGDIR.get();
     }
 }
