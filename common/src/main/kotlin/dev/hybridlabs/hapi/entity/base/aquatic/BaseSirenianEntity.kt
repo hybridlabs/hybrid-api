@@ -52,7 +52,7 @@ open class BaseSirenianEntity(type: EntityType<out BaseSirenianEntity>, world: L
     BaseWaterAnimal(type, world) {
     private val factory = GeckoLibUtil.createInstanceCache(this)
 
-    val diggingLoot: ItemStack
+    open val diggingLoot: ItemStack
         get() = ItemStack(Items.NAUTILUS_SHELL)
 
     override fun createNavigation(level: Level): PathNavigation {
