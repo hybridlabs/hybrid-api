@@ -72,11 +72,11 @@ abstract class BaseSharkEntityModel<T : BaseSharkEntity>(
 
         val roll = Mth.clamp(Mth.lerp(deltaTime, animatable.prevRoll, animatable.currentRoll), -30f, 30f)
 
-        head.rotY += roll * -Mth.DEG_TO_RAD
+        head?.rotY = roll * -Mth.DEG_TO_RAD
         body?.rotX = tilt * -Mth.DEG_TO_RAD
         torso?.rotZ = roll * -Mth.DEG_TO_RAD
-        torso2?.rotY = torso2.rotY + roll * Mth.DEG_TO_RAD
-        tail?.rotY = tail.rotY + roll * Mth.DEG_TO_RAD
-        tailFin?.rotY = tailFin.rotY + roll * Mth.DEG_TO_RAD
+        torso2?.rotY = roll * Mth.DEG_TO_RAD
+        tail?.rotY = roll * Mth.DEG_TO_RAD
+        tailFin?.rotY = roll * Mth.DEG_TO_RAD
     }
 }
