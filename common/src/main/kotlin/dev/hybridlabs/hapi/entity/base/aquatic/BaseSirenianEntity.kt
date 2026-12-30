@@ -52,6 +52,9 @@ open class BaseSirenianEntity(type: EntityType<out BaseSirenianEntity>, world: L
     BaseWaterAnimal(type, world) {
     private val factory = GeckoLibUtil.createInstanceCache(this)
 
+    val diggingLoot: ItemStack
+        get() = ItemStack(Items.NAUTILUS_SHELL)
+
     override fun createNavigation(level: Level): PathNavigation {
         setPathfindingMalus(BlockPathTypes.WATER, 0.0f)
         setPathfindingMalus(BlockPathTypes.DANGER_FIRE, 16.0f)
@@ -320,7 +323,7 @@ open class BaseSirenianEntity(type: EntityType<out BaseSirenianEntity>, world: L
                 if (digTime == 60 && !sirenian.level().isClientSide) {
                     val level = sirenian.level()
 
-                    val item = ItemStack(Items.NAUTILUS_SHELL)
+                    val item = sirenian.diggingLoot.copy()
                     val itemEntity = ItemEntity(
                         level,
                         pos.x + 0.5,
