@@ -87,10 +87,10 @@ abstract class BaseDolphinEntityModel<T : BaseDolphinEntity>(
 
         val roll = Mth.lerp(deltaTime, animatable.prevRoll, animatable.currentRoll)
 
-        head.rotY += roll * -Mth.DEG_TO_RAD
+        head.rotY = roll * -Mth.DEG_TO_RAD
         body.rotX = tilt * -Mth.DEG_TO_RAD
         body.rotZ = roll * -Mth.DEG_TO_RAD
-        body2?.rotY += roll * Mth.DEG_TO_RAD
-        tail.rotY += roll * Mth.DEG_TO_RAD
+        body2?.rotY = roll * Mth.DEG_TO_RAD
+        tail.rotY = roll * Mth.DEG_TO_RAD
     }
 }

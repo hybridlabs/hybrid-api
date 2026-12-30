@@ -73,8 +73,8 @@ abstract class BaseFishEntityModel<T : BaseFishEntity>(
 
         body?.rotX = tilt * -Mth.DEG_TO_RAD
         torso?.rotZ = roll * -Mth.DEG_TO_RAD
-        torso2?.rotY = torso2.rotY + roll * Mth.DEG_TO_RAD
-        tail?.rotY = tail.rotY + roll * Mth.DEG_TO_RAD
-        tailFin?.rotY = tailFin.rotY + roll * Mth.DEG_TO_RAD
+        torso2?.rotY = roll * Mth.DEG_TO_RAD
+        tail?.rotY = roll * Mth.DEG_TO_RAD
+        tailFin?.rotY = roll * Mth.DEG_TO_RAD
     }
 }

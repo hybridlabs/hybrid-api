@@ -81,6 +81,6 @@ abstract class BaseSirenianEntityModel<T : BaseSirenianEntity>(
 
         body.rotX = tilt * -Mth.DEG_TO_RAD
         body.rotZ = roll * -Mth.DEG_TO_RAD
-        tail.rotY += roll * Mth.DEG_TO_RAD
+        tail.rotY = roll * Mth.DEG_TO_RAD
     }
 }
