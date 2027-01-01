@@ -13,40 +13,26 @@ abstract class BaseFlyingAnimalEntityModel<T : BaseFlyingAnimal>(
     private val id: String
 ) : GeoModel<T>() {
 
-    override fun getModelResource(animatable: T): ResourceLocation {
-        return if (animatable.isBaby) {
-            ResourceLocation.fromNamespaceAndPath(
-                namespace,
-                "geo/entity/$id/baby_$id.geo.json")
-        } else {
-            ResourceLocation.fromNamespaceAndPath(
-                namespace,
-                "geo/entity/$id/$id.geo.json")
-        }
-    }
+   override fun getModelResource(animatable: T): ResourceLocation {
+    return ResourceLocation.fromNamespaceAndPath(
+        namespace,
+        "geo/entity/$id/$id.geo.json"
+    )
+}
 
-    override fun getTextureResource(animatable: T): ResourceLocation {
-        return if (animatable.isBaby) {
-            ResourceLocation.fromNamespaceAndPath(
-                namespace,
-                "textures/entity/$id/baby_$id.png")
-        } else {
-            ResourceLocation.fromNamespaceAndPath(
-                namespace,
-                "textures/entity/$id/$id.png")
-        }
-    }
+override fun getTextureResource(animatable: T): ResourceLocation {
+    return ResourceLocation.fromNamespaceAndPath(
+        namespace,
+        "textures/entity/$id/$id.png"
+    )
+}
 
-    override fun getAnimationResource(animatable: T): ResourceLocation {
-        return if (animatable.isBaby) {
-            ResourceLocation.fromNamespaceAndPath(
-                namespace,
-                "animations/entity/$id/baby_$id.animation.json")
-        } else {
-            ResourceLocation.fromNamespaceAndPath(
-                namespace,
-                "animations/entity/$id/$id.animation.json")
-        }
+override fun getAnimationResource(animatable: T): ResourceLocation {
+    return ResourceLocation.fromNamespaceAndPath(
+        namespace,
+        "animations/entity/$id/$id.animation.json"
+    )
+}
     }
 
     override fun setCustomAnimations(animatable: T, instanceId: Long, animationState: AnimationState<T>) {
